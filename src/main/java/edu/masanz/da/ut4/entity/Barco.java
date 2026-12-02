@@ -93,14 +93,13 @@ public class Barco {
         return true;
     }
 
-    public boolean tocado(int numBarco, String nombreJugador) {
+    public void tocado(int numBarco, String nombreJugador) {
         if (vidas > 0) {
             vidas = vidas - 1;
             System.out.printf("El barco [%d] de %s Javier ha sido tocado\n",
                                                 numBarco, nombreJugador);
             if (vidas == 0) { hundido(); }
             }
-        return false;
     }
 
 private void hundido() {
@@ -108,13 +107,16 @@ private void hundido() {
 }
 
 @Override
-    public String toString() {
-        return this.color + "Barco{" +
-                "fila: \"" + fila + "\"" +
-                ", columna: \"" + columna + "\"" +
-                ", esVertical: \"" + vertical + "\"" +
-                ", longitud: \"" + longitud + "\"" +
-                ", vidas: \"" + vidas + "\"" +
-                '}' + Util.RESET;
+public String toString() {
+    return String.format("%s[%d,%d] en %s MIDE %d y tiene %d VIDAS%s",
+            color,
+            fila, columna, vertical?"VERTICAL":"HORIZONTAL", longitud, vidas,
+            Util.RESET);
+}
+
+
+    public static void main(String[] args) {
+        Barco barco = new Barco();
+        System.out.println(barco);
     }
 }
